@@ -24,28 +24,26 @@ cd connect-forge-client-example
 npm install
 ```
 
-3. **Run the app**
+3. **Start your tunnel**
 
-```bash
-npm run watch
-```
-The app will start on `http://localhost:3000`
-
-4. **Start your tunnel**
-
-To test the app with Jira Cloud, you need a publicly accessible URL. [ngrok](https://ngrok.com) provides a free tunnel service to expose your local port.
-
-5. **Start ngrok tunnel in another terminal**:
+To test the app with Jira Cloud, you need a publicly accessible URL. [ngrok](https://ngrok.com) provides a free tunnel service to expose your local port. Run the tunnel command in another terminal window:
 
 ```bash
 ngrok http 3000
 ```
 
-This will output a public URL similar to: `https://abc123def456.ngrok.io`
+This will open a tunnel listening on port 3000 (which is the default for the app) and output a public URL similar to: `https://abc123def456.ngrok.io`
 
 Now your local app is accessible from Jira Cloud at the ngrok URL. Remember to update the URL whenever you restart ngrok, as it will change (unless you use a paid ngrok plan with custom domains).
 
-**Note:** You will need to pass the public URL of your app as an environment variable (`AC_LOCAL_BASE_URL`) when running Forge commands.
+**Note:** You will need to pass the public URL of your app as an environment variable (`AC_LOCAL_BASE_URL`) when starting the app server and running Forge CLI commands.
+
+4. **Run the app**
+
+```bash
+AC_LOCAL_BASE_URL=https://abc123def456.ngrok.io npm run watch
+```
+The app will start on `http://localhost:3000`
 
 5. **Register your Forge app**
 
