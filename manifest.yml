@@ -1,0 +1,54 @@
+app:
+  id: ari:cloud:ecosystem::app/423315fa-0ca4-4cde-b719-994bf792f1f7
+  connect:
+    key: my-app
+    remote: connect
+    authentication: jwt
+  runtime:
+    name: nodejs20.x
+
+modules:
+  trigger:
+    - key: installed-trigger
+      endpoint: installed-endpoint
+      events:
+        - avi:forge:installed:app
+  scheduledTrigger:
+    - key: token-refresh-trigger
+      endpoint: token-refresh
+      interval: hour
+  endpoint:
+      - key: token-refresh
+        remote: connect
+        route:
+          path: /token
+        auth:
+          appSystemToken:
+            enabled: true
+      - key: installed-endpoint
+        remote: connect
+        route:
+          path: /installed-forge
+        auth:
+          appSystemToken:
+            enabled: true          
+
+remotes:
+  - key: connect
+    baseUrl: ${AC_LOCAL_BASE_URL}
+
+connectModules:
+  jira:lifecycle:
+    - key: lifecycle-events
+      installed: /installed
+
+permissions:
+  scopes:
+    - read:app-system-token  
+    - read:jira-user
+    - read:connect-jira
+    - act-as-user:connect-jira
+
+environment:
+  variables:
+    - AC_LOCAL_BASE_URL

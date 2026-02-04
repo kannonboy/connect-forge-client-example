@@ -1,0 +1,19 @@
+{
+    "key": "my-app",
+    "name": "My app",
+    "description": "My very first app",
+    "baseUrl": "{{localBaseUrl}}",
+    "authentication": {
+        "type": "jwt"
+    },
+    "lifecycle": {
+        "installed": "/installed"
+    },
+    "scopes": [
+        "READ",
+        "ACT_AS_USER"
+    ],
+    "apiMigrations": {
+        "signed-install": true
+    }
+}
